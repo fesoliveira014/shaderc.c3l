@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  C3C_VERSION: '0.8.5_1'
+  C3C_VERSION: '0.8.6'
   SHADERC_REF: 0968768c61d4eb7dd861114412e904bb3d59b7b6 # v2025.1
 
 jobs:
