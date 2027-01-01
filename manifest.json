@@ -6,10 +6,10 @@
     "windows-x64": { "wincrt": "static", "linked-libraries": ["shaderc_combined"] }
   },
   "vendor": {
-    "shaderc": "v2025.1",
-    "shaderc-commit": "0968768c61d4eb7dd861114412e904bb3d59b7b6",
-    "glslang-commit": "8b822ee8ac2c3e52926820f46ad858532a895951",
-    "spirv-tools-commit": "f289d047f49fb60488301ec62bafab85573668cc",
-    "spirv-headers-commit": "54a521dd130ae1b2f38fef79b09515702d135bdd"
+    "shaderc": "v2026.5",
+    "shaderc-commit": "a990be083b48bd2357fe0c2db553ca92ac125494",
+    "glslang-commit": "d1af4663be4afac702c852479b233a93272165b9",
+    "spirv-tools-commit": "bae21b0eccf2959ae63addd37723403a30eb1070",
+    "spirv-headers-commit": "fb1379425b16e58dcbdda7be0f8604a7f5cdce78"
   }
 }

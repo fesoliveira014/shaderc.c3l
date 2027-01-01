@@ -1,7 +1,12 @@
 # shaderc.c3l
 
 C3 binding for [shaderc](https://github.com/google/shaderc), providing runtime
-GLSL to SPIR-V compilation on Linux x64 and Windows x64. Tested with C3 0.8.6.
+GLSL to SPIR-V compilation on Linux x64 and Windows x64. Built against shaderc v2026.5 with C3 0.8.6.
+
+`CompileOptions.set_generate_nonsemantic_debug_info()` emits NonSemantic.Shader.DebugInfo.100.
+Use `set_generate_nonsemantic_debug_source()` to embed the source as well. The optional
+`set_max_id_bound(uint)` limits the SPIR-V ID bound. HLSL remains enabled but upstream has
+deprecated it.
 
 shaderc is linked statically: each release carries one combined static library
 (shaderc, glslang, SPIRV-Tools and SPIRV-Headers) per platform, built by CI and

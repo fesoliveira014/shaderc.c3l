@@ -5,15 +5,14 @@ vars = {
   'google_git':  'https://github.com/google',
   'khronos_git': 'https://github.com/KhronosGroup',
 
-  'abseil_revision': '1315c900e1ddbb08a23e06eeb9a06450052ccb5e',
-  'effcee_revision': '08da24ec245a274fea3a128ba50068f163390565',
-  'glslang_revision': '8b822ee8ac2c3e52926820f46ad858532a895951',
-  'googletest_revision': '1d17ea141d2c11b8917d2c7d029f1c4e2b9769b2',
-  're2_revision': '4a8cee3dd3c3d81b6fe8b867811e193d5819df07',
-  'spirv_headers_revision': '54a521dd130ae1b2f38fef79b09515702d135bdd',
-  'spirv_tools_revision': 'f289d047f49fb60488301ec62bafab85573668cc',
+  'abseil_revision': 'dbf88f932096c7f7714356e919f04749eb87c3e9',
+  'effcee_revision': '66c954c82ab04686b3b3583adbdc7c06c891cc29',
+  'glslang_revision': 'd1af4663be4afac702c852479b233a93272165b9',
+  'googletest_revision': '52eb8108c5bdec04579160ae17225d66034bd723',
+  're2_revision': '2da0056814cf180480a19f5cf811e7e1c054bf6d',
+  'spirv_headers_revision': 'fb1379425b16e58dcbdda7be0f8604a7f5cdce78',
+  'spirv_tools_revision': 'bae21b0eccf2959ae63addd37723403a30eb1070',
 }
-
 deps = {
   'third_party/abseil_cpp':
       Var('abseil_git') + '/abseil-cpp.git@' + Var('abseil_revision'),

@@ -11,7 +11,7 @@ permissions:
 
 env:
   C3C_VERSION: '0.8.6'
-  SHADERC_REF: 0968768c61d4eb7dd861114412e904bb3d59b7b6 # v2025.1
+  SHADERC_REF: a990be083b48bd2357fe0c2db553ca92ac125494 # v2026.5
 
 jobs:
   native:
@@ -182,19 +182,19 @@ jobs:
         run: |
           curl -fsSL -o "$RUNNER_TEMP/c3.zip" \
             "https://github.com/c3lang/c3c/releases/download/v${C3C_VERSION}/c3-windows.zip"
-          unzip -q "$RUNNER_TEMP/c3.zip" -d "$RUNNER_TEMP"
+          7z x -y "$(cygpath -w "$RUNNER_TEMP/c3.zip")" -o"$(cygpath -w "$RUNNER_TEMP")" > /dev/null
           cygpath -w "$RUNNER_TEMP/c3" >> "$GITHUB_PATH"
       - name: Verify checksums
         working-directory: dist
         run: sha256sum -c SHA256SUMS
       - name: Check the archive contents
         run: |
-          unzip -l dist/*-${{ matrix.target }}.c3l
-          if unzip -Z1 dist/*-${{ matrix.target }}.c3l | grep -E '\.(dll|so)($|\.)'; then
+          python -m zipfile -l dist/*-${{ matrix.target }}.c3l
+          if python -c 'import sys,zipfile; print(*zipfile.ZipFile(sys.argv[1]).namelist(), sep="\n")' dist/*-${{ matrix.target }}.c3l | grep -E '\.(dll|so)($|\.)'; then
             echo "shared objects in the archive" >&2
             exit 1
           fi
-          unzip -Z1 dist/*-${{ matrix.target }}.c3l | grep -E '^linked-libs/${{ matrix.target }}/(lib)?shaderc_combined\.(a|lib)$'
+          python -c 'import sys,zipfile; print(*zipfile.ZipFile(sys.argv[1]).namelist(), sep="\n")' dist/*-${{ matrix.target }}.c3l | grep -E '^linked-libs/${{ matrix.target }}/(lib)?shaderc_combined\.(a|lib)$'
       - name: Link and run against the packed archive
         run: |
           mkdir -p build/consumer

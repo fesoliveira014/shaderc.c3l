@@ -124,6 +124,25 @@ fn int main()
     expect(compiler != null, "compiler initialize");
     defer compiler.release();
 
+    shaderc::Result missing = (shaderc::Result)null;
+    expect(missing.get_compilation_status() == shaderc::CompilationStatus.COMPILATION_STATUS_NULL_RESULT_OBJECT, "null result status");
+    expect(missing.get_length() == 0 && missing.get_bytes() == null, "null result data");
+    expect(missing.get_num_errors() == 0 && missing.get_num_warnings() == 0 && missing.get_error_message() == null, "null result diagnostics");
+
+    shaderc::CompileOptions debug = shaderc::options_create();
+    defer debug.release();
+    debug.set_max_id_bound(0x3fffff);
+    debug.set_generate_nonsemantic_debug_info();
+    debug.set_generate_nonsemantic_debug_source();
+    shaderc::Result embedded = compile(compiler, debug, VERTEX_SOURCE, shaderc::ShaderKind.VERTEX_SHADER, "embedded.vert");
+    defer embedded.release();
+    expect(is_spirv(embedded), "debug shader compiles to SPIR-V");
+    if (is_spirv(embedded)) {
+        String binary = (String)embedded.get_bytes()[:embedded.get_length()];
+        expect(binary.contains("NonSemantic.Shader.DebugInfo.100"), "nonsemantic debug metadata");
+        expect(binary.contains(VERTEX_SOURCE), "source embedded in debug metadata");
+    }
+
     shaderc::CompileOptions options = shaderc::options_create();
     expect(options != null, "options initialize");
     defer options.release();
