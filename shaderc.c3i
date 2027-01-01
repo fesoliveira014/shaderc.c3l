@@ -80,6 +80,9 @@ extern fn Result         Compiler.compile_into_spv(Compiler self, char* source_t
 extern fn CompileOptions options_create() @cname("shaderc_compile_options_initialize");
 extern fn void           CompileOptions.set_source_language(CompileOptions self, SourceLanguage language) @cname("shaderc_compile_options_set_source_language");
 extern fn void           CompileOptions.set_generate_debug_info(CompileOptions self) @cname("shaderc_compile_options_set_generate_debug_info");
+extern fn void           CompileOptions.set_generate_nonsemantic_debug_info(CompileOptions self) @cname("shaderc_compile_options_set_generate_nonsemantic_debug_info");
+extern fn void           CompileOptions.set_generate_nonsemantic_debug_source(CompileOptions self) @cname("shaderc_compile_options_set_generate_nonsemantic_debug_source");
+extern fn void           CompileOptions.set_max_id_bound(CompileOptions self, uint max_id_bound) @cname("shaderc_compile_options_set_max_id_bound");
 extern fn void           CompileOptions.set_target_env(CompileOptions self, TargetEnv env, EnvVersion version) @cname("shaderc_compile_options_set_target_env");
 extern fn void           CompileOptions.set_optimization_level(CompileOptions self, OptimizationLevel level) @cname("shaderc_compile_options_set_optimization_level");
 extern fn void           CompileOptions.set_target_spirv(CompileOptions self, SpirvVersion version) @cname("shaderc_compile_options_set_target_spirv");
