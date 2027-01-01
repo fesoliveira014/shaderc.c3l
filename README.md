@@ -4,7 +4,9 @@ C3 binding for [shaderc](https://github.com/google/shaderc), providing runtime
 GLSL to SPIR-V compilation on Linux x64 and Windows x64. Built against shaderc v2026.5 with C3 0.8.6.
 
 `CompileOptions.set_generate_nonsemantic_debug_info()` emits NonSemantic.Shader.DebugInfo.100.
-Use `set_generate_nonsemantic_debug_source()` to embed the source as well. The optional
+To include the shader text, call both `set_generate_debug_info()` and
+`set_generate_nonsemantic_debug_source()`. The first makes glslang retain the source during
+parsing and the second includes it in the nonsemantic metadata. The optional
 `set_max_id_bound(uint)` limits the SPIR-V ID bound. HLSL remains enabled but upstream has
 deprecated it.
 

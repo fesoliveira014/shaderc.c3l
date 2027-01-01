@@ -132,6 +132,7 @@ fn int main()
     shaderc::CompileOptions debug = shaderc::options_create();
     defer debug.release();
     debug.set_max_id_bound(0x3fffff);
+    debug.set_generate_debug_info();
     debug.set_generate_nonsemantic_debug_info();
     debug.set_generate_nonsemantic_debug_source();
     shaderc::Result embedded = compile(compiler, debug, VERTEX_SOURCE, shaderc::ShaderKind.VERTEX_SHADER, "embedded.vert");
